@@ -13,10 +13,23 @@ import { sdk } from "@farcaster/miniapp-sdk";
 
 import { wagmiConfig } from "./wagmiConfig"; // web + RainbowKit config
 import { wagmiConfigMiniApp } from "./wagmiConfig.miniapp"; // Farcaster miniapp config
+import posthog from "posthog-js";
+
+posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
+  api_host: import.meta.env.VITE_POSTHOG_HOST,
+  capture_pageview: true,
+  autocapture: true,
+  disable_session_recording: true,
+  person_profiles: "identified_only",
+  debug: true,
+disable_compression: true,
+});
+
 
 const queryClient = new QueryClient();
 
 function Root() {
+  
   const [isMiniApp, setIsMiniApp] = useState<boolean | null>(null);
 
   useEffect(() => {
