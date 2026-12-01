@@ -17,12 +17,12 @@ import posthog from "posthog-js";
 
 posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
   api_host: import.meta.env.VITE_POSTHOG_HOST,
+  ui_host: "https://eu.posthog.com",
   capture_pageview: true,
   autocapture: true,
   disable_session_recording: true,
   person_profiles: "identified_only",
   debug: true,
-disable_compression: true,
 });
 
 

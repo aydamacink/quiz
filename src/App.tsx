@@ -194,8 +194,6 @@ export default function App({ isMiniApp = false }: { isMiniApp?: boolean }) {
 
   /* -------------------- Quiz flow -------------------- */
   function startQuiz() {
-    console.log("DEBUG: startQuiz executed");
-
     posthog.capture("quiz_started_button_click", {
       quiz_length: QUIZ_LENGTH,
       time_limit: QUIZ_DURATION_SECONDS,
@@ -209,31 +207,6 @@ export default function App({ isMiniApp = false }: { isMiniApp?: boolean }) {
     setSelectedOption(null);
     setSecondsLeft(QUIZ_DURATION_SECONDS);
     setPhase("quiz");
-    console.log("DEBUG: capture call completed");
-    fetch("https://eu.i.posthog.com/batch/", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-    api_key: import.meta.env.VITE_POSTHOG_PROJECT_TOKEN,
-    batch: [
-      {
-        event: "direct_api_test",
-        properties: {
-          distinct_id: posthog.get_distinct_id(),
-          quiz_length: QUIZ_LENGTH,
-        },
-        timestamp: new Date().toISOString(),
-      },
-    ],
-  }),
-})
-  .then(async (res) => {
-    console.log("API status:", res.status);
-    console.log("API response:", await res.text());
-  })
-  .catch(console.error);
   }
 
   function handleOptionClick(option: QuizOption) {
